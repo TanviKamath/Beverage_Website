@@ -1,96 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
-
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Warm cream palette for premium organic feel */
+    --background: 40 30% 96%;
+    --foreground: 30 10% 15%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card: 40 25% 98%;
+    --card-foreground: 30 10% 15%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover: 40 25% 98%;
+    --popover-foreground: 30 10% 15%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    /* Deep forest green - organic, premium */
+    --primary: 158 35% 25%;
+    --primary-foreground: 40 30% 96%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    /* Soft cream secondary */
+    --secondary: 35 30% 92%;
+    --secondary-foreground: 30 10% 20%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 35 20% 90%;
+    --muted-foreground: 30 10% 45%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    /* Warm coral accent */
+    --accent: 20 70% 65%;
+    --accent-foreground: 40 30% 98%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 35 20% 88%;
+    --input: 35 20% 88%;
+    --ring: 158 35% 25%;
 
-    --radius: 0.5rem;
+    --radius: 0.75rem;
 
-    --sidebar-background: 0 0% 98%;
+    /* Flavor-specific colors */
+    --lemon: 48 85% 75%;
+    --lemon-bg: 48 60% 92%;
+    --orange: 28 90% 70%;
+    --orange-bg: 28 60% 92%;
+    --grapefruit: 355 70% 75%;
+    --grapefruit-bg: 355 50% 92%;
+    --lime: 120 45% 65%;
+    --lime-bg: 120 40% 92%;
+    --peach: 20 70% 80%;
+    --peach-bg: 20 50% 93%;
 
-    --sidebar-foreground: 240 5.3% 26.1%;
+    /* Typography */
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Inter', system-ui, sans-serif;
 
-    --sidebar-primary: 240 5.9% 10%;
+    /* Shadows */
+    --shadow-soft: 0 4px 30px -5px hsl(30 20% 20% / 0.1);
+    --shadow-elevated: 0 20px 60px -15px hsl(30 20% 20% / 0.2);
+    --shadow-can: 0 30px 60px -20px hsl(30 20% 20% / 0.3);
 
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    /* Gradients */
+    --gradient-hero: linear-gradient(180deg, hsl(40 30% 96%) 0%, hsl(35 30% 92%) 100%);
+    --gradient-warm: linear-gradient(135deg, hsl(40 30% 96%) 0%, hsl(28 60% 92%) 100%);
+    --gradient-glow: radial-gradient(circle at 50% 50%, hsl(var(--accent) / 0.15) 0%, transparent 70%);
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
+    --background: 30 15% 8%;
+    --foreground: 40 20% 95%;
 
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
+    --card: 30 15% 12%;
+    --card-foreground: 40 20% 95%;
 
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 30 15% 12%;
+    --popover-foreground: 40 20% 95%;
 
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
+    --primary: 158 40% 55%;
+    --primary-foreground: 30 15% 8%;
 
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 30 15% 18%;
+    --secondary-foreground: 40 20% 95%;
 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted: 30 15% 20%;
+    --muted-foreground: 40 15% 60%;
 
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
+    --accent: 20 70% 60%;
+    --accent-foreground: 30 15% 8%;
 
     --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 40 20% 95%;
 
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --border: 30 15% 20%;
+    --input: 30 15% 20%;
+    --ring: 158 40% 55%;
   }
 }
 
@@ -99,7 +103,236 @@ All colors MUST be HSL.
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+  }
+}
+
+@layer components {
+  /* Editorial oversized typography */
+  .text-editorial {
+    font-family: var(--font-serif);
+    @apply font-bold tracking-tight leading-none;
+  }
+
+  .text-editorial-huge {
+    font-family: var(--font-serif);
+    @apply font-black tracking-tighter leading-none;
+    font-size: clamp(4rem, 15vw, 14rem);
+  }
+
+  .text-editorial-display {
+    font-family: var(--font-serif);
+    @apply font-bold tracking-tight leading-tight;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  /* Premium button styles */
+  .btn-pill {
+    @apply inline-flex items-center justify-center px-8 py-4 rounded-full font-medium transition-all duration-300;
+    @apply bg-primary text-primary-foreground;
+    @apply hover:scale-105 hover:shadow-elevated;
+    @apply active:scale-100;
+  }
+
+  .btn-pill-outline {
+    @apply inline-flex items-center justify-center px-8 py-4 rounded-full font-medium transition-all duration-300;
+    @apply border-2 border-foreground/20 text-foreground bg-transparent;
+    @apply hover:border-foreground hover:bg-foreground hover:text-background;
+  }
+
+  .btn-pill-hero {
+    @apply inline-flex items-center justify-center px-10 py-5 rounded-full font-semibold text-lg transition-all duration-300;
+    @apply bg-primary text-primary-foreground;
+    @apply hover:scale-105;
+    box-shadow: 0 10px 40px -10px hsl(var(--primary) / 0.5);
+  }
+
+  .btn-pill-hero:hover {
+    box-shadow: 0 15px 50px -10px hsl(var(--primary) / 0.6);
+  }
+
+  /* Floating can animation */
+  .float-animation {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .float-animation-delayed {
+    animation: float 6s ease-in-out infinite;
+    animation-delay: -3s;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0) rotate(-3deg);
+    }
+    50% {
+      transform: translateY(-20px) rotate(3deg);
+    }
+  }
+
+  /* Product card styles */
+  .product-card {
+    @apply relative overflow-hidden rounded-3xl transition-all duration-500;
+    @apply hover:shadow-elevated;
+  }
+
+  .product-card:hover {
+    transform: translateY(-8px) scale(1.02);
+  }
+
+  .product-card:hover .product-can {
+    transform: scale(1.08) rotate(5deg);
+  }
+
+  /* Organic badge */
+  .badge-organic {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium uppercase tracking-wider;
+    @apply bg-primary/10 text-primary;
+  }
+
+  /* Navbar styles */
+  .navbar-link {
+    @apply relative text-sm font-medium text-foreground/70 transition-colors duration-300;
+    @apply hover:text-foreground;
+  }
+
+  .navbar-link::after {
+    content: '';
+    @apply absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300;
+  }
+
+  .navbar-link:hover::after {
+    @apply w-full;
+  }
+
+  /* Cart badge */
+  .cart-badge {
+    @apply flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium;
+    @apply bg-foreground text-background transition-all duration-300;
+    @apply hover:scale-105 hover:shadow-lg;
+  }
+
+  /* Section spacing */
+  .section-padding {
+    @apply py-24 md:py-32 lg:py-40;
+  }
+
+  /* Parallax container */
+  .parallax-section {
+    @apply relative overflow-hidden;
+  }
+
+  /* Testimonial card */
+  .testimonial-card {
+    @apply relative p-8 md:p-10 rounded-3xl bg-card;
+    @apply border border-border/50;
+  }
+
+  /* Scroll indicator */
+  .scroll-indicator {
+    @apply w-6 h-10 rounded-full border-2 border-foreground/30 flex justify-center pt-2;
+  }
+
+  .scroll-indicator::before {
+    content: '';
+    @apply w-1.5 h-3 rounded-full bg-foreground/50;
+    animation: scroll-bounce 2s ease-in-out infinite;
+  }
+
+  @keyframes scroll-bounce {
+    0%, 100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    50% {
+      transform: translateY(8px);
+      opacity: 0.3;
+    }
+  }
+
+  /* Glow effect */
+  .glow-effect {
+    @apply relative;
+  }
+
+  .glow-effect::before {
+    content: '';
+    @apply absolute inset-0 rounded-full opacity-0 transition-opacity duration-300;
+    background: var(--gradient-glow);
+    filter: blur(30px);
+    transform: scale(1.5);
+  }
+
+  .glow-effect:hover::before {
+    @apply opacity-100;
+  }
+}
+
+@layer utilities {
+  /* Hide scrollbar */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Text balance for headings */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Flavor backgrounds */
+  .bg-lemon {
+    background-color: hsl(var(--lemon-bg));
+  }
+
+  .bg-orange {
+    background-color: hsl(var(--orange-bg));
+  }
+
+  .bg-grapefruit {
+    background-color: hsl(var(--grapefruit-bg));
+  }
+
+  .bg-lime {
+    background-color: hsl(var(--lime-bg));
+  }
+
+  .bg-peach {
+    background-color: hsl(var(--peach-bg));
+  }
+
+  /* Flavor text colors */
+  .text-lemon {
+    color: hsl(var(--lemon));
+  }
+
+  .text-orange-flavor {
+    color: hsl(var(--orange));
+  }
+
+  .text-grapefruit {
+    color: hsl(var(--grapefruit));
+  }
+
+  .text-lime {
+    color: hsl(var(--lime));
+  }
+
+  .text-peach {
+    color: hsl(var(--peach));
   }
 }
