@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ShoppingBag, Menu, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -17,7 +18,6 @@ const Navbar = () => {
   const navLinks = [
     { name: 'Products', href: '#products' },
     { name: 'Our Story', href: '#story' },
-    { name: 'Where to Buy', href: '#buy' },
     { name: 'Contact', href: '#contact' },
   ];
 
@@ -55,9 +55,9 @@ const Navbar = () => {
 
             {/* Right Section */}
             <div className="flex items-center gap-4">
-              <a href="#" className="hidden md:block navbar-link">
+              <Link to="/login" className="hidden md:block navbar-link">
                 Login
-              </a>
+              </Link>
               
               <button className="cart-badge">
                 <ShoppingBag size={18} />
